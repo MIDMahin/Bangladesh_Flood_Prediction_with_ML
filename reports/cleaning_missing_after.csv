@@ -1,0 +1,15 @@
+,missing_count,missing_pct
+upstream_reference_discharge_lag2d,796104,94.85
+upstream_chain_discharge_lag1d,752862,89.7
+flood_within_24h_label_regime,738490,87.98
+flood_within_24h,738490,87.98
+flood_within_48h,738058,87.93
+flood_within_48h_label_regime,738058,87.93
+flood_within_72h_label_regime,737636,87.88
+flood_within_72h,737636,87.88
+river_discharge_m3s_lag5d,515160,61.38
+river_discharge_m3s_lag2d,515070,61.37
+river_discharge_m3s_lag3d,515100,61.37
+river_discharge_m3s,515018,61.36
+river_discharge_m3s_lag1d,515044,61.36
+rainfall_local_mm_trend_ratio,182792,21.78

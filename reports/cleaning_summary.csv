@@ -1,0 +1,6 @@
+metric,before,after
+rows,839340.0,839340
+columns,49.0,46
+duplicate_rows,,0
+columns_with_missing,31.0,14
+total_missing_cells,11254162.0,8735518

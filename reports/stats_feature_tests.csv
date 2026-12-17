@@ -1,0 +1,10 @@
+feature,separation,p_value
+rainfall_local_mm_sum7d,0.826,0.0
+rainfall_upstream_mm,0.817,0.0
+rainfall_local_mm,0.812,0.0
+soil_moisture_swi,0.808,0.0
+soil_moisture_local,0.807,0.0
+river_discharge_m3s,0.661,0.0
+soil_moisture_delta_30d,0.576,0.0
+hand_m,0.468,1.8016078e-36
+elevation_m,0.488,4.5394904e-06

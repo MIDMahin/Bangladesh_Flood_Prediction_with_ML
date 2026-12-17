@@ -1,0 +1,7 @@
+,skewness,shape
+rainfall_local_mm,4.499334,highly skewed
+river_discharge_m3s,3.1798236,highly skewed
+rainfall_upstream_mm,2.6890156,highly skewed
+rainfall_local_mm_sum7d,2.5963514,highly skewed
+soil_moisture_swi,-0.3173382,roughly symmetric
+soil_moisture_local,-0.33397132,roughly symmetric

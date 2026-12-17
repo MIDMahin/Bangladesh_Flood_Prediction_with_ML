@@ -1,0 +1,10 @@
+horizon,model,roc_auc,pr_auc,precision,recall,f1
+24H,Logistic Regression,0.886,0.3472,0.1179,0.8938,0.2084
+24H,Random Forest,0.9039,0.3238,0.1757,0.8234,0.2896
+24H,XGBoost,0.904,0.3644,0.196,0.7446,0.3104
+48H,Logistic Regression,0.8701,0.3435,0.1454,0.9105,0.2508
+48H,Random Forest,0.8897,0.3289,0.192,0.8813,0.3154
+48H,XGBoost,0.8917,0.3573,0.2127,0.8096,0.3368
+72H,Logistic Regression,0.8535,0.3334,0.1705,0.9254,0.288
+72H,Random Forest,0.8737,0.323,0.207,0.892,0.336
+72H,XGBoost,0.8764,0.3597,0.2297,0.8239,0.3593

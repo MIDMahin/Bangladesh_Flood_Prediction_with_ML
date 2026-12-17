@@ -1,0 +1,9 @@
+,No flood,Flood,ratio
+rainfall_local_mm,4.8471074,18.324787,3.78
+rainfall_upstream_mm,5.149957,15.919783,3.09
+rainfall_local_mm_sum7d,36.78513,115.70925,3.15
+rainfall_local_mm_sum14d,74.86337,221.072,2.95
+rainfall_upstream_mm_sum7d,37.542477,106.101776,2.83
+soil_moisture_local,0.29302427,0.40834454,1.39
+soil_moisture_swi,0.29400226,0.3987027,1.36
+river_discharge_m3s,7216.8916,22458.914,3.11
