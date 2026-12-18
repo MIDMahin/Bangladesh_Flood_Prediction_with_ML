@@ -119,13 +119,13 @@ This will produce a much larger CSV file (roughly 300+ MB uncompressed), so it i
 
 | Step | Notebook | What it does |
 |---|---|---|
-| 1 | [01_Dataset_Audit.ipynb](notebooks/01_Dataset_Audit.ipynb) | Structure, missing values, duplicates, outliers |
-| 2 | [02_Data_Cleaning.ipynb](notebooks/02_Data_Cleaning.ipynb) | Fixes types, removes duplicates, handles missing values and extreme ratios |
-| 3 | [03_Exploratory_Data_Analysis.ipynb](notebooks/03_Exploratory_Data_Analysis.ipynb) | Seasonality, station differences, flood vs non-flood patterns |
-| 4 | [04_Statistical_Analysis.ipynb](notebooks/04_Statistical_Analysis.ipynb) | Significance tests, feature separation, time-lag checks |
-| 5 | [05_Feature_Engineering.ipynb](notebooks/05_Feature_Engineering.ipynb) | Rolling windows, lags, daily deltas, interactions, calendar features |
-| 6–8 | [06](notebooks/06_Flood_Prediction_24H.ipynb) / [07](notebooks/07_Flood_Prediction_48H.ipynb) / [08](notebooks/08_Flood_Prediction_72H.ipynb) | Trains Logistic Regression, Random Forest and XGBoost per horizon |
-| 9 | [09_Model_Comparison.ipynb](notebooks/09_Model_Comparison.ipynb) | Compares all models and horizons |
+| 1 | [01_Dataset_Audit.ipynb](NoteBooks/01_Dataset_Audit.ipynb) | Structure, missing values, duplicates, outliers |
+| 2 | [02_Data_Cleaning.ipynb](NoteBooks/02_Data_Cleaning.ipynb) | Fixes types, removes duplicates, handles missing values and extreme ratios |
+| 3 | [03_Exploratory_Data_Analysis.ipynb](NoteBooks/03_Exploratory_Data_Analysis.ipynb) | Seasonality, station differences, flood vs non-flood patterns |
+| 4 | [04_Statistical_Analysis.ipynb](NoteBooks/04_Statistical_Analysis.ipynb) | Significance tests, feature separation, time-lag checks |
+| 5 | [05_Feature_Engineering.ipynb](NoteBooks/05_Feature_Engineering.ipynb) | Rolling windows, lags, daily deltas, interactions, calendar features |
+| 6–8 | [06](NoteBooks/06_Flood_Prediction_24H.ipynb) / [07](NoteBooks/07_Flood_Prediction_48H.ipynb) / [08](NoteBooks/08_Flood_Prediction_72H.ipynb) | Trains Logistic Regression, Random Forest and XGBoost per horizon |
+| 9 | [09_Model_Comparison.ipynb](NoteBooks/09_Model_Comparison.ipynb) | Compares all models and horizons |
 
 ## 🧠 Methodology Notes
 
@@ -266,4 +266,3 @@ This project is open for anyone to use, learn from, fork, or build upon — for 
 ---
 
 <p align="center">Made with ☕, pandas, and a lot of patience for a 76-year-old dataset.</p>
-"# Bangladesh_Flood_Prediction_with_ML" 
