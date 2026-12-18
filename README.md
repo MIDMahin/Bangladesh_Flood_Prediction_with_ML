@@ -18,6 +18,7 @@ This project walks through a full data science pipeline for flood early-warning:
 **Goal:** give an early flood warning signal for a station, 24 to 72 hours ahead.
 
 ## ⚡ Read this first:
+
 ### The models need 65 features!!
 >
 > Such as 7-day rainfall totals and soil moisture trends, not just four readings.
@@ -94,7 +95,7 @@ Bangladesh_Flood_Prediction_with_ML/
 └── README.md
 ```
 
-Jump straight to: [notebooks](notebooks/) · [models](models/) · [reports](reports/) · [powerbi dashboard](powerbi/) · [live predictor (desktop)](live_predictor/flood_predictor_gui.py) · [live predictor (web)](live_predictor/web/index.html)
+Jump straight to: [notebooks](NoteBooks/) · [models](models/) · [reports](reports/) · [powerbi dashboard](Presentations) · [live predictor (desktop)](_LIVE_Predictor/Python_GUI/Predictor_GUI.py) · [live predictor (web)](_LIVE_Predictor/web)
 
 ---
 
@@ -177,7 +178,7 @@ A fully numerical dashboard (no model/ML terminology) covering:
 4. **Flood Risk Thresholds** — flood rate by rainfall and soil-moisture bands
 5. **Map** — district-level flood rate across Bangladesh
 
-File: [`Presentations/Bangladesh_Flood_Dashboard.pbix`](powerbi/Bangladesh_Flood_Dashboard.pbix)
+File: [`Presentations/Bangladesh_Flood_Dashboard.pbix`](Presentations/Numeric_powerbi_presentation.pbix)
 
 **Screenshots** *(placeholders — replace with your own exports)*
 
@@ -193,7 +194,7 @@ File: [`Presentations/Bangladesh_Flood_Dashboard.pbix`](powerbi/Bangladesh_Flood
 
 ## 🎞️ Presentation
 
-A slide deck summarizing the data, methodology and ML results is in [`presentation/Bangladesh_Flood_Prediction.pptx`](presentation/Bangladesh_Flood_Prediction.pptx).
+A slide deck summarizing the data, methodology and ML results is in [`presentation/Bangladesh_Flood_Prediction.pptx`](Presentations/Numeric_powerbi_presentation.pbix).
 
 ---
 
@@ -265,4 +266,4 @@ This project is open for anyone to use, learn from, fork, or build upon — for 
 
 ---
 
-<p align="center">Made with ☕, pandas, and a lot of patience for a 76-year-old dataset.</p>
+<p align="center">Made with ☕, 🐼, 📐, 🔢 and a lot of patience for a 76-year-old dataset.</p>
