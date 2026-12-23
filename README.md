@@ -145,6 +145,9 @@ Two working predictors are included so the project doesn't stop at notebooks.
 
 A small Tkinter window where you pick a station and date, type in today's readings, and get a flood-risk score for the next 24, 48 and 72 hours — using the saved `.joblib` models directly, no server needed.
 
+![Tkinter GUI](reports\figures\GUI.png)
+
+
 ```bash
 python live_predictor/flood_predictor_gui.py
 ```
@@ -166,7 +169,9 @@ A simple, locally run-able HTML + CSS front end for the same idea. Open `index.h
 
 > ⚠️ Both tools are demonstration-grade. Precision is low (see Results), so treat every score as "worth checking," not as a certainty.
 
+![Web image](re)
 ---
+
 
 ## 📊 Power BI Dashboard
 
@@ -182,13 +187,14 @@ File: [`Presentations/Bangladesh_Flood_Dashboard.pbix`](Presentations/Numeric_po
 
 **Screenshots** *(placeholders — replace with your own exports)*
 
-```
-![Overview page](reports/figures/dashboard_overview.png)
-![Seasonality page](reports/figures/dashboard_seasonality.png)
-![Station Analysis page](reports/figures/dashboard_stations.png)
-![Thresholds page](reports/figures/dashboard_thresholds.png)
-![Map page](reports/figures/dashboard_map.png)
-```
+
+| Overview page | Map page |
+| :---: | :---: |
+| ![Overview page](reports/figures/dashboard_overview.png) | ![Map page](reports/figures/dashboard_map.png) |
+| **Seasonality page** | **Station page** |
+| ![Seasonality page](reports/figures/dashboard_seasonality.png) | ![Station Analysis page](reports/figures/dashboard_stations.png) |
+| **Thresholds page** |
+| ![Thresholds page](reports/figures/dashboard_thresholds.png)
 
 ---
 
@@ -231,7 +237,7 @@ To view the Power BI dashboard, open `powerbi/Bangladesh_Flood_Dashboard.pbix` i
 - All scores use a fixed 0.5 classification threshold; tuning it would trade recall against precision.
 - The live predictors only work for dates covered by the stored history (up to the dataset's last recorded day) unless fed fresh daily readings.
 
-## 🔮 Future Improvements
+##   Future Improvements
 
 - Feed in more recent years of station data as they become available, to rebalance the flood/no-flood ratio.
 - Hyperparameter-tune Random Forest and XGBoost (only default/lightly-tuned settings were used).
@@ -240,7 +246,7 @@ To view the Power BI dashboard, open `powerbi/Bangladesh_Flood_Dashboard.pbix` i
 
 ---
 
-## 🙏 Credits & Acknowledgements
+##  Credits & Acknowledgements
 
 - Raw station data salvaged and adapted from [**Shahriar Srabon**](https://github.com/Srabon-bot) — thank you for sharing it publicly.
 - Built and maintained by **MIDMahin**.
