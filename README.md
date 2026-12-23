@@ -145,7 +145,7 @@ Two working predictors are included so the project doesn't stop at notebooks.
 
 A small Tkinter window where you pick a station and date, type in today's readings, and get a flood-risk score for the next 24, 48 and 72 hours — using the saved `.joblib` models directly, no server needed.
 
-![Tkinter GUI](reports\figures\gui.png)
+![Tkinter GUI](/reports/figures/GUI.png)
 
 
 ```bash
