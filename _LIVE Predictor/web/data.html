@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data | Flood Watch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23dbe8e4'/%3E%3Cpath d='M0 17c5 0 5-4 11-4s5 4 10 4 6-4 11-4v12a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z' fill='%230e6670'/%3E%3C/svg%3E" />
+  <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/i18n.js"></script>
+</head>
+<body data-title="navData">
+  <header class="site-header">
+    <a class="brand" href="/" data-i18n="brand"></a>
+    <nav>
+      <a href="/" data-i18n="navPredict"></a>
+      <a href="/data" data-i18n="navData"></a>
+      <a href="/models" data-i18n="navModels"></a>
+      <a href="/makers" data-i18n="navMakers"></a>
+      <a href="/limits" data-i18n="navLimits"></a>
+      <button class="btn lang-toggle" type="button" data-i18n="langBtn"></button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <header>
+      <h1 data-i18n="dataTitle"></h1>
+      <p data-i18n="dataLead"></p>
+    </header>
+    <dl class="facts">
+      <div><dt id="n-rows"></dt><dd data-i18n="dataRows"></dd></div>
+      <div><dt id="n-stations"></dt><dd data-i18n="dataStations"></dd></div>
+      <div><dt id="n-observed"></dt><dd data-i18n="dataObserved"></dd></div>
+    </dl>
+
+    <section class="block reveal">
+      <h2 data-i18n="monthTitle"></h2>
+      <p data-i18n="monthBody"></p>
+      <div class="key">
+        <span><i style="--c: var(--rain)"></i><span data-i18n="keyRain"></span></span>
+        <span><i style="--c: var(--high)"></i><span data-i18n="keyFlood"></span></span>
+      </div>
+      <div class="year" id="months"></div>
+    </section>
+
+    <section class="block side reveal">
+      <div>
+        <h2 data-i18n="soilTitle"></h2>
+        <p data-i18n="soilBody"></p>
+      </div>
+      <table class="soil-grid" id="soil-grid"></table>
+    </section>
+
+    <section class="block reveal">
+      <h2 data-i18n="stationTitle"></h2>
+      <p data-i18n="stationBody"></p>
+      <ol class="bars two" id="station-bars"></ol>
+    </section>
+
+    <section class="block side reveal">
+      <h2 data-i18n="seeTitle"></h2>
+      <div>
+        <p style="margin-top: 0" data-i18n="seeBody"></p>
+        <p data-i18n="seeLabels"></p>
+        <p data-i18n="seeFlow"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerNote"></span>
+    <a href="https://github.com/MIDMahin/Bangladesh_Flood_Prediction_with_ML" data-i18n="footerRepo"></a>
+  </footer>
+
+  <script src="/js/chrome.js"></script>
+  <script src="/js/data.js"></script>
+</body>
+</html>
