@@ -167,6 +167,8 @@ python live_predictor/flood_predictor_gui.py
 
 A simple, locally run-able HTML + CSS front end for the same idea. Open `index.html` in your browser (or serve it locally) to use it as a lightweight, no-install alternative to the desktop app.
 
+On Windows, double-click [`_LIVE Predictor/run.bat`](_LIVE%20Predictor/run.bat) to start the web app. It creates the Python environment and installs dependencies the first time, then serves the app at `http://127.0.0.1:8000/`.
+
 > ⚠️ Both tools are demonstration-grade. Precision is low (see Results), so treat every score as "worth checking," not as a certainty.
 
 ![Web image](re)
