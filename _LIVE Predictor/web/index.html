@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Predictor | Flood Watch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23dbe8e4'/%3E%3Cpath d='M0 17c5 0 5-4 11-4s5 4 10 4 6-4 11-4v12a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z' fill='%230e6670'/%3E%3C/svg%3E" />
+  <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/i18n.js"></script>
+</head>
+<body data-title="navPredict">
+  <header class="site-header">
+    <a class="brand" href="/" data-i18n="brand"></a>
+    <nav>
+      <a href="/" data-i18n="navPredict"></a>
+      <a href="/data" data-i18n="navData"></a>
+      <a href="/models" data-i18n="navModels"></a>
+      <a href="/makers" data-i18n="navMakers"></a>
+      <a href="/limits" data-i18n="navLimits"></a>
+      <button class="btn lang-toggle" type="button" data-i18n="langBtn"></button>
+    </nav>
+  </header>
+
+  <main class="predictor">
+    <section class="map-side">
+      <svg id="map" role="img" data-i18n-label="mapAria"></svg>
+      <div class="switch" role="group" data-i18n-label="horizonGroup">
+          <button type="button" data-horizon="24H" aria-pressed="true" data-i18n="h24"></button>
+          <button type="button" data-horizon="48H" aria-pressed="false" data-i18n="h48"></button>
+          <button type="button" data-horizon="72H" aria-pressed="false" data-i18n="h72"></button>
+        </div>
+      <div class="legend">
+        <span style="--c: var(--high); --d: 17px"><i></i><b data-i18n="legendHigh"></b></span>
+        <span style="--c: var(--watch); --d: 14px"><i></i><b data-i18n="legendWatch"></b></span>
+        <span style="--c: var(--low); --d: 11px"><i></i><b data-i18n="legendLow"></b></span>
+        <small id="map-date"></small>
+      </div>
+    </section>
+
+    <section class="work">
+      <header>
+        <h1 id="question"></h1>
+        <p id="river"></p>
+      </header>
+
+      <form id="predict-form">
+        <div class="pair">
+          <div class="field">
+            <label for="station" data-i18n="station"></label>
+            <select id="station"></select>
+          </div>
+          <div class="field">
+            <label for="date" data-i18n="date"></label>
+            <input id="date" type="date" required />
+          </div>
+        </div>
+        <p class="source" id="source"></p>
+
+        <div class="reading">
+          <label for="rainfall_local_mm"><span data-i18n="rainLocal"></span> <small data-i18n="unitMm"></small></label>
+          <input id="rainfall_local_mm" type="number" min="0" step="any" max="1000" required />
+          <input type="range" data-for="rainfall_local_mm" min="0" max="200" step="0.5" data-i18n-label="rainLocal" />
+        </div>
+
+        <div class="reading">
+          <label for="rainfall_upstream_mm"><span data-i18n="rainUp"></span> <small data-i18n="unitMm"></small></label>
+          <input id="rainfall_upstream_mm" type="number" min="0" step="any" max="1000" required />
+          <input type="range" data-for="rainfall_upstream_mm" min="0" max="200" step="0.5" data-i18n-label="rainUp" />
+        </div>
+
+        <div class="reading">
+          <label for="soil_moisture_local"><span data-i18n="soil"></span> <small data-i18n="unitSoil"></small></label>
+          <input id="soil_moisture_local" type="number" min="0" step="any" max="1" required />
+          <input type="range" data-for="soil_moisture_local" min="0" max="1" step="0.005" data-i18n-label="soil" />
+        </div>
+
+        <div class="reading">
+          <label for="river_discharge_m3s"><span data-i18n="discharge"></span> <small data-i18n="unitFlow"></small></label>
+          <input id="river_discharge_m3s" type="number" min="0" step="any" max="500000" />
+        </div>
+        <div class="actions">
+          <button class="btn main" id="predict" type="submit" data-i18n="predict"></button>
+          <button class="btn" id="fill" type="button" data-i18n="fill"></button>
+        </div>
+      </form>
+
+      <section class="outcome" id="outcome" aria-live="polite">
+        <p class="verdict" id="verdict"></p>
+        <div class="gauges" id="gauges" aria-hidden="true">
+          <div class="mark" style="--at: 50; --c: var(--high); --t: var(--high)"><span data-i18n="markHigh"></span><b data-i18n="n50"></b></div>
+          <div class="mark" style="--at: 25; --c: var(--watch-ink); --t: var(--watch-ink)"><span data-i18n="markWatch"></span><b data-i18n="n25"></b></div>
+          <div class="staff"><div class="water empty" id="water-24H"></div></div>
+          <div class="staff"><div class="water empty" id="water-48H"></div></div>
+          <div class="staff"><div class="water empty" id="water-72H"></div></div>
+        </div>
+        <div class="readouts">
+          <div><b id="score-24H">–</b><em id="risk-24H"></em><span data-i18n="h24"></span></div>
+          <div><b id="score-48H">–</b><em id="risk-48H"></em><span data-i18n="h48"></span></div>
+          <div><b id="score-72H">–</b><em id="risk-72H"></em><span data-i18n="h72"></span></div>
+        </div>
+        <p class="alert" id="alert" hidden></p>
+      </section>
+
+      <p class="fine"><span data-i18n="demoNote"></span> <a href="/limits" data-i18n="demoLink"></a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerNote"></span>
+    <a href="https://github.com/MIDMahin/Bangladesh_Flood_Prediction_with_ML" data-i18n="footerRepo"></a>
+  </footer>
+
+  <script src="/js/chrome.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/predictor.js"></script>
+</body>
+</html>
