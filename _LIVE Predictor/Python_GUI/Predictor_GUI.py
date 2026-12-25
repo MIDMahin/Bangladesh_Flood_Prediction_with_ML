@@ -6,8 +6,8 @@ import joblib
 import numpy as np
 import pandas as pd
 
-PROJECT_DIR = Path(r"D:\VS Codes\Bangladesh Flood Prediction")
-PROCESSED_DIR = PROJECT_DIR / "Data" / "_processed"
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+PROCESSED_DIR = PROJECT_DIR / "data" / "_processed"
 MODEL_DIR = PROJECT_DIR / "models"
 
 HORIZONS = ["24H", "48H", "72H"]
