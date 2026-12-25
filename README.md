@@ -231,6 +231,9 @@ pip install -r requirements.txt
 
 # 5. Try the live predictor
 python "_LIVE Predictor/Python_GUI/Predictor_GUI.py"
+
+# 6. Try the Web App
+run.bat
 ```
 
 To view the Power BI dashboard, open [`Presentations/Numeric_powerbi_presentation.pbix`](Presentations/Numeric_powerbi_presentation.pbix) in **Power BI Desktop**.
