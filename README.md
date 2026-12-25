@@ -57,13 +57,13 @@ This project walks through a full data science pipeline for flood early-warning:
 Bangladesh_Flood_Prediction_with_ML/
 │
 ├── data/
-│   ├── raw/                         ← Bangladesh_Flood_Info.parquet (see Dataset section)
-│   └── processed/                   ← cleaned + feature-engineered parquet files
+│   ├── _raw/                        ← Bangladesh_Flood_info.parquet (see Dataset section)
+│   └── _processed/                  ← cleaned + feature-engineered parquet files
 │
 ├── notebooks/
-│   ├── 01_Dataset_Audit.ipynb
+│   ├── 01_Data_audit.ipynb
 │   ├── 02_Data_Cleaning.ipynb
-│   ├── 03_Exploratory_Data_Analysis.ipynb
+│   ├── 03_EDA.ipynb
 │   ├── 04_Statistical_Analysis.ipynb
 │   ├── 05_Feature_Engineering.ipynb
 │   ├── 06_Flood_Prediction_24H.ipynb
@@ -75,39 +75,40 @@ Bangladesh_Flood_Prediction_with_ML/
 │   ├── model_24H.joblib
 │   ├── model_48H.joblib
 │   ├── model_72H.joblib
-│   └── feature_list.csv
+│   └── model_features.csv
 │
 ├── reports/
 │   ├── figures/                     ← all chart PNGs exported from the notebooks
 │   └── *.csv                        ← audit, cleaning, EDA, stats and comparison tables
 │
-├── presentation/
-│   ├─ Bangladesh_Flood_Prediction.pptx
-│   └─ Bangladesh_Flood_Dashboard.pbix
+├── Presentations/
+│   ├── Flood_Prediction_ML_Presentation.pptx
+│   └── Numeric_powerbi_presentation.pbix
 │
-├── live_predictor/
-│   ├── flood_predictor_gui.py       ← desktop Tkinter predictor (loads the .joblib models directly)
+├── _LIVE Predictor/
+│   ├── Python_GUI/
+│   │   └── Predictor_GUI.py         ← desktop Tkinter predictor
 │   └── web/                         ← local HTML/CSS run-able webpage version
 │       ├── index.html
-│       └── style.css
+│       └── css/style.css
 │
 ├── requirements.txt
 └── README.md
 ```
 
-Jump straight to: [notebooks](NoteBooks/) · [models](models/) · [reports](reports/) · [powerbi dashboard](Presentations) · [live predictor (desktop)](_LIVE_Predictor/Python_GUI/Predictor_GUI.py) · [live predictor (web)](_LIVE_Predictor/web)
+Jump straight to: [notebooks](NoteBooks/) · [models](models/) · [reports](reports/) · [Power BI dashboard](Presentations/Numeric_powerbi_presentation.pbix) · [live predictor (desktop)](_LIVE%20Predictor/Python_GUI/Predictor_GUI.py) · [live predictor (web)](_LIVE%20Predictor/web)
 
 ---
 
 ## 📁 Dataset
 
-The raw dataset (`data/raw/Bangladesh_Flood_Info.parquet`, ~45 MB) is included in this repository in **Parquet** format for faster loading. If you want to inspect it as a regular spreadsheet or CSV, convert it with a couple of lines of Python:
+The raw dataset (`data/_raw/Bangladesh_Flood_info.parquet`, ~45 MB) is included in this repository in **Parquet** format for faster loading. If you want to inspect it as a regular spreadsheet or CSV, convert it with a couple of lines of Python:
 
 ```python
 import pandas as pd
 
-df = pd.read_parquet("data/raw/Bangladesh_Flood_Info.parquet")
-df.to_csv("data/raw/Bangladesh_Flood_Info.csv", index=False)
+df = pd.read_parquet("data/_raw/Bangladesh_Flood_info.parquet")
+df.to_csv("data/_raw/Bangladesh_Flood_Info.csv", index=False)
 ```
 
 This will produce a much larger CSV file (roughly 300+ MB uncompressed), so it isn't committed to the repo by default.
@@ -120,9 +121,9 @@ This will produce a much larger CSV file (roughly 300+ MB uncompressed), so it i
 
 | Step | Notebook | What it does |
 |---|---|---|
-| 1 | [01_Dataset_Audit.ipynb](NoteBooks/01_Dataset_Audit.ipynb) | Structure, missing values, duplicates, outliers |
+| 1 | [01_Data_audit.ipynb](NoteBooks/01_Data_audit.ipynb) | Structure, missing values, duplicates, outliers |
 | 2 | [02_Data_Cleaning.ipynb](NoteBooks/02_Data_Cleaning.ipynb) | Fixes types, removes duplicates, handles missing values and extreme ratios |
-| 3 | [03_Exploratory_Data_Analysis.ipynb](NoteBooks/03_Exploratory_Data_Analysis.ipynb) | Seasonality, station differences, flood vs non-flood patterns |
+| 3 | [03_EDA.ipynb](NoteBooks/03_EDA.ipynb) | Seasonality, station differences, flood vs non-flood patterns |
 | 4 | [04_Statistical_Analysis.ipynb](NoteBooks/04_Statistical_Analysis.ipynb) | Significance tests, feature separation, time-lag checks |
 | 5 | [05_Feature_Engineering.ipynb](NoteBooks/05_Feature_Engineering.ipynb) | Rolling windows, lags, daily deltas, interactions, calendar features |
 | 6–8 | [06](NoteBooks/06_Flood_Prediction_24H.ipynb) / [07](NoteBooks/07_Flood_Prediction_48H.ipynb) / [08](NoteBooks/08_Flood_Prediction_72H.ipynb) | Trains Logistic Regression, Random Forest and XGBoost per horizon |
@@ -141,7 +142,7 @@ This will produce a much larger CSV file (roughly 300+ MB uncompressed), so it i
 
 Two working predictors are included so the project doesn't stop at notebooks.
 
-### 1. Desktop app — `flood_predictor_gui.py`
+### 1. Desktop app — `_LIVE Predictor/Python_GUI/Predictor_GUI.py`
 
 A small Tkinter window where you pick a station and date, type in today's readings, and get a flood-risk score for the next 24, 48 and 72 hours — using the saved `.joblib` models directly, no server needed.
 
@@ -149,7 +150,7 @@ A small Tkinter window where you pick a station and date, type in today's readin
 
 
 ```bash
-python live_predictor/flood_predictor_gui.py
+python "_LIVE Predictor/Python_GUI/Predictor_GUI.py"
 ```
 
 > ### ⚡ Important: The models need 65 features!!
@@ -163,7 +164,7 @@ python live_predictor/flood_predictor_gui.py
 >
 > **Why this matters:** a flood depends on what happened over the last weeks, not just today. Typing four numbers alone would tell the model almost nothing about soil saturation or rainfall build-up, so the app does the feature engineering for you.
 
-### 2. Local web page — `live_predictor/web/`
+### 2. Local web page — `_LIVE Predictor/web/`
 
 A simple, locally run-able HTML + CSS front end for the same idea. Open `index.html` in your browser (or serve it locally) to use it as a lightweight, no-install alternative to the desktop app.
 
@@ -171,7 +172,11 @@ On Windows, double-click [`_LIVE Predictor/run.bat`](_LIVE%20Predictor/run.bat) 
 
 > ⚠️ Both tools are demonstration-grade. Precision is low (see Results), so treat every score as "worth checking," not as a certainty.
 
-![Web image](re)
+| Predictor page | Bangla page | Limitation |
+| :---: | :---: | :---: |
+| ![Predictor page](/reports/figures/prediction_page.png) | ![Bangla page](/reports/figures/bangla_predictor_page.png) | ![Limitation](/reports/figures/limitations.png) |
+
+
 ---
 
 
@@ -185,9 +190,7 @@ A fully numerical dashboard (no model/ML terminology) covering:
 4. **Flood Risk Thresholds** — flood rate by rainfall and soil-moisture bands
 5. **Map** — district-level flood rate across Bangladesh
 
-File: [`Presentations/Bangladesh_Flood_Dashboard.pbix`](Presentations/Numeric_powerbi_presentation.pbix)
-
-**Screenshots** *(placeholders — replace with your own exports)*
+File: [`Presentations/Numeric_powerbi_presentation.pbix`](Presentations/Numeric_powerbi_presentation.pbix)
 
 
 | Overview page | Map page |
@@ -202,7 +205,7 @@ File: [`Presentations/Bangladesh_Flood_Dashboard.pbix`](Presentations/Numeric_po
 
 ## 🎞️ Presentation
 
-A slide deck summarizing the data, methodology and ML results is in [`presentation/Bangladesh_Flood_Prediction.pptx`](Presentations/Numeric_powerbi_presentation.pbix).
+A slide deck summarizing the data, methodology and ML results is in [`Presentations/Flood_Prediction_ML_Presentation.pptx`](Presentations/Flood_Prediction_ML_Presentation.pptx).
 
 ---
 
@@ -224,10 +227,10 @@ pip install -r requirements.txt
 # 4. Run the notebooks in order (01 → 09) in Jupyter or VS Code
 
 # 5. Try the live predictor
-python live_predictor/flood_predictor_gui.py
+python "_LIVE Predictor/Python_GUI/Predictor_GUI.py"
 ```
 
-To view the Power BI dashboard, open `powerbi/Bangladesh_Flood_Dashboard.pbix` in **Power BI Desktop**.
+To view the Power BI dashboard, open [`Presentations/Numeric_powerbi_presentation.pbix`](Presentations/Numeric_powerbi_presentation.pbix) in **Power BI Desktop**.
 
 ---
 
